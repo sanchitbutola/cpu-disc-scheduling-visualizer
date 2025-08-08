@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU & Disk Scheduling Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CPU & Disk Scheduling Visualizer</h1>
+            <div class="module-selector">
+                <label for="module-select">Select Module:</label>
+                <select id="module-select">
+                    <option value="cpu">CPU Scheduling</option>
+                    <option value="disk">Disk Scheduling</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- CPU Scheduling Module -->
+        <div id="cpu-module" class="module active">
+            <div class="input-section">
+                <h2>CPU Scheduling</h2>
+                
+                <div class="algorithm-selector">
+                    <label for="cpu-algorithm">Algorithm:</label>
+                    <select id="cpu-algorithm">
+                        <option value="fcfs">FCFS (First-Come First-Serve)</option>
+                        <option value="sjf">SJF (Shortest Job First)</option>
+                        <option value="srtf">SRTF (Shortest Remaining Time First)</option>
+                        <option value="rr">Round Robin</option>
+                        <option value="priority">Priority Scheduling</option>
+                    </select>
+                </div>
+
+                <div id="time-quantum-input" class="hidden">
+                    <label for="time-quantum">Time Quantum:</label>
+                    <input type="number" id="time-quantum" min="1" value="2">
+                </div>
+
+                <div class="process-input">
+                    <h3>Add Process</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="arrival-time">Arrival Time:</label>
+                            <input type="number" id="arrival-time" min="0" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="burst-time">Burst Time:</label>
+                            <input type="number" id="burst-time" min="1" value="1">
+                        </div>
+                        <div class="input-group" id="priority-input" style="display: none;">
+                            <label for="priority">Priority:</label>
+                            <input type="number" id="priority" min="1" value="1">
+                        </div>
+                        <button id="add-process">Add Process</button>
+                    </div>
+                </div>
+
+                <div class="process-list">
+                    <h3>Processes</h3>
+                    <div id="processes-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>PID</th>
+                                    <th>Arrival Time</th>
+                                    <th>Burst Time</th>
+                                    <th id="priority-header" style="display: none;">Priority</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="processes-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="control-buttons">
+                    <button id="simulate-cpu">Simulate</button>
+                    <button id="clear-cpu">Clear All</button>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <div class="gantt-section">
+                    <h3>Gantt Chart</h3>
+                    <div id="gantt-container">
+                        <div id="gantt-chart"></div>
+                    </div>
+                </div>
+
+                <div class="results-section">
+                    <h3>Results</h3>
+                    <div id="cpu-metrics">
+                        <div class="metric">
+                            <span class="metric-label">CPU Utilization:</span>
+                            <span id="cpu-utilization">-</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Throughput:</span>
+                            <span id="throughput">-</span>
+                        </div>
+                    </div>
+                    <div id="results-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>PID</th>
+                                    <th>Start Time</th>
+                                    <th>Completion Time</th>
+                                    <th>Turnaround Time</th>
+                                    <th>Waiting Time</th>
+                                    <th>Response Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disk Scheduling Module -->
+        <div id="disk-module" class="module">
+            <div class="input-section">
+                <h2>Disk Scheduling</h2>
+                
+                <div class="algorithm-selector">
+                    <label for="disk-algorithm">Algorithm:</label>
+                    <select id="disk-algorithm">
+                        <option value="scan">SCAN</option>
+                        <option value="cscan">C-SCAN</option>
+                        <option value="look">LOOK</option>
+                        <option value="clook">C-LOOK</option>
+                    </select>
+                </div>
+
+                <div class="disk-input">
+                    <div class="input-group">
+                        <label for="head-position">Initial Head Position:</label>
+                        <input type="number" id="head-position" min="0" value="50">
+                    </div>
+                    <div class="input-group">
+                        <label for="request-queue">Request Queue (comma-separated):</label>
+                        <input type="text" id="request-queue" placeholder="98,183,37,122,14,124,65,67" value="98,183,37,122,14,124,65,67">
+                    </div>
+                    <div class="input-group">
+                        <label for="disk-size">Disk Size:</label>
+                        <input type="number" id="disk-size" min="100" value="200">
+                    </div>
+                </div>
+
+                <div class="control-buttons">
+                    <button id="simulate-disk">Simulate</button>
+                    <button id="clear-disk">Clear</button>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <div class="disk-visualization">
+                    <h3>Disk Head Movement</h3>
+                    <div id="disk-container">
+                        <div id="disk-track"></div>
+                    </div>
+                    <div id="movement-info">
+                        <div class="metric">
+                            <span class="metric-label">Total Head Movement:</span>
+                            <span id="total-movement">-</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Current Position:</span>
+                            <span id="current-position">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="disk-sequence">
+                    <h3>Seek Sequence</h3>
+                    <div id="seek-sequence"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
